@@ -21,7 +21,6 @@
     </style>
 </head>
 <body class="bg-stone-50 text-stone-800">
-    <!-- Navegación -->
     <nav class="fixed w-full z-50 bg-white shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
@@ -38,7 +37,6 @@
         </div>
     </nav>
     <main class="pt-20">
-        <!-- INICIO -->
         <div id="page-inicio" class="page-content page-active">
             <section class="hero-bg h-[70vh] flex items-center justify-center text-center text-white px-4">
                 <div class="max-w-3xl">
@@ -48,7 +46,6 @@
                 </div>
             </section>
         </div>
-        <!-- NOSOTROS -->
         <div id="page-nosotros" class="page-content py-16 px-4 max-w-5xl mx-auto">
             <h2 class="text-4xl font-bold mb-10 text-center font-serif text-stone-900">Sobre nosotros</h2>
             <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -59,7 +56,6 @@
                 </div>
             </div>
         </div>
-        <!-- MENÚ -->
         <div id="page-menu" class="page-content py-12 px-4 bg-stone-100 min-h-screen">
             <div class="max-w-7xl mx-auto">
                 <h2 class="text-4xl font-bold mb-8 text-center font-serif text-stone-900">Nuestra Carta</h2>
@@ -76,7 +72,6 @@
                 <div id="menu-items-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
             </div>
         </div>
-        <!-- CONTACTO -->
         <div id="page-contacto" class="page-content py-16 px-4 max-w-4xl mx-auto">
             <h2 class="text-4xl font-bold mb-10 text-center font-serif">Reserva tu mesa</h2>
             <div class="grid md:grid-cols-2 gap-12">
@@ -84,14 +79,12 @@
                     <p><i class="fas fa-map-marker-alt text-amber-600 mr-2"></i> Calle Principal s/n, Localidad.</p>
                     <p><i class="fas fa-envelope text-amber-600 mr-2"></i> info@restaurantelacasa.com</p>
                 </div>
-                <!-- Formulario Formspree -->
                 <form action="https://formspree.io/f/mdaaarwj" method="POST" class="space-y-4">
                     <input type="text" name="nombre" placeholder="Tu Nombre" required class="w-full p-3 border rounded focus:ring-2 focus:ring-amber-500 outline-none">
                     <input type="email" name="_replyto" placeholder="Tu Correo Electrónico" required class="w-full p-3 border rounded focus:ring-2 focus:ring-amber-500 outline-none">
                     <input type="tel" name="telefono" placeholder="Tu teléfono" required class="w-full p-3 border rounded focus:ring-2 focus:ring-amber-500 outline-none">
                     <input type="number" name="comensales" placeholder="¿Para cuántas personas es la mesa?" min="1" required class="w-full p-3 border rounded focus:ring-2 focus:ring-amber-500 outline-none">
                     <textarea name="alergenos" placeholder="Indíquenos si tiene algún tipo de alergia o intolerancia" rows="4" class="w-full p-3 border rounded focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
-                    <!-- Campo oculto para evitar spam si Formspree lo requiere -->
                     <input type="text" name="_gotcha" style="display:none" />
                     <button type="submit" class="w-full bg-amber-700 text-white py-3 rounded font-bold hover:bg-amber-800 transition">Enviar Reserva</button>
                 </form>
@@ -105,63 +98,63 @@
         // DATOS DE LA CARTA
         const menuData = {
             bebidas: [
-                { name: "Agua", price: "0.00€", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=688&auto=format&fit=crop" },
-                { name: "Cerveza", price: "1.99€", img: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=400" },
-                { name: "Refresco", price: "1.49€", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400" }
+                { name: "Agua", price: "0.00€", description: "Agua mineral natural", img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=688&auto=format&fit=crop" },
+                { name: "Cerveza", price: "1.99€", description: "Cerveza bien fría", img: "https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=400" },
+                { name: "Refresco", price: "1.49€", description: "Variedad de sabores", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400" }
             ],
             acompanamientos: [
-                { name: "Crostini", price: "2.49€/4.99€", img: "https://images.unsplash.com/photo-1598802586325-849b09477776?q=80&w=735" },
-                { name: "Ensalada", price: "1.99€", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400" },
-                { name: "Huevos rellenos", price: "3.49€", img: "https://img.freepik.com/foto-gratis/tres-aperitivos-clasicos-huevos-rellenos-sobre-fondo-blanco_123827-36681.jpg" },
-                { name: "Patatas fritas", price: "0.99€", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400" },
-                { name: "Puré de patatas", price: "1.49€", img: "https://images.unsplash.com/photo-1707616954324-99c89a78a20d?q=80&w=2070" },
-                { name: "Tabla de quesos", price: "Preguntar", img: "https://images.unsplash.com/photo-1601912262364-3a35aa0d9399?q=80&w=1376" }
+                { name: "Crostini", price: "2.49€/4.99€", description: "Pan tostado con queso", img: "https://images.unsplash.com/photo-1598802586325-849b09477776?q=80&w=735" },
+                { name: "Ensalada", price: "1.99€", description: "Ensalada fresca de la huerta", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400" },
+                { name: "Huevos rellenos", price: "3.49€", description: "Rellenos de atún y mayonesa", img: "https://img.freepik.com/foto-gratis/tres-aperitivos-clasicos-huevos-rellenos-sobre-fondo-blanco_123827-36681.jpg" },
+                { name: "Patatas fritas", price: "0.99€", description: "Patatas caseras cortadas a mano", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400" },
+                { name: "Puré de patatas", price: "1.49€", description: "Suave y con un toque de mantequilla", img: "https://images.unsplash.com/photo-1707616954324-99c89a78a20d?q=80&w=2070" },
+                { name: "Tabla de quesos", price: "Preguntar", description: "Selección de quesos nacionales", img: "https://images.unsplash.com/photo-1601912262364-3a35aa0d9399?q=80&w=1376" }
             ],
             principales: [
-                { name: "Cocido", price: "29.99€", img: "https://img.freepik.com/foto-gratis/deliciosa-comida-mesa_23-2150227882.jpg" },
-                { name: "Lentejas", price: "7.99€", img: "https://img.freepik.com/foto-gratis/sopa-lentejas-verduras-cuenco-mesa-madera_123827-30486.jpg" },
-                { name: "Nuggets", price: "17.99€", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400" },
-                { name: "Paella", price: "29.99€", img: "https://img.freepik.com/foto-gratis/paella-valenciana-tradicional-pollo-conejo-garrofon-frijoles-caracoles-frijoles-verdes-marroquies-azafran-mesa-madera_123827-35864.jpg" },
-                { name: "Pizza", price: "9.99€", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400" },
-                { name: "Pollo asado", price: "17.99€", img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400" }
+                { name: "Cocido", price: "29.99€", description: "Cocido completo tradicional", img: "https://img.freepik.com/foto-gratis/deliciosa-comida-mesa_23-2150227882.jpg" },
+                { name: "Lentejas", price: "7.99€", description: "Lentejas estofadas con chorizo", img: "https://img.freepik.com/foto-gratis/sopa-lentejas-verduras-cuenco-mesa-madera_123827-30486.jpg" },
+                { name: "Nuggets", price: "17.99€", description: "Pollo crujiente de alta calidad", img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400" },
+                { name: "Paella", price: "29.99€", description: "Paella de marisco recién hecha", img: "https://img.freepik.com/foto-gratis/paella-valenciana-tradicional-pollo-conejo-garrofon-frijoles-caracoles-frijoles-verdes-marroquies-azafran-mesa-madera_123827-35864.jpg" },
+                { name: "Pizza", price: "9.99€", description: "Masa artesanal y horno de piedra", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400" },
+                { name: "Pollo asado", price: "17.99€", description: "Pollo asado en su jugo con hierbas", img: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400" }
             ],
             primeros: [
-                { name: "Ensaladilla rusa", price: "4.99€", img: "https://img.freepik.com/fotos-premium/vista-frontal-sabrosa-ensalada-pollo-diferentes-verduras-hervidas-mayyonaise-placa-interior-sobre-superficie-oscura_461922-11175.jpg" },
-                { name: "Gazpacho", price: "1.49€", img: "https://img.freepik.com/foto-gratis/sopa-tradicional-espanola-gazpacho-tazon-sobre-mesa-madera_123827-24846.jpg" },
-                { name: "Judías verdes", price: "2.49€", img: "https://img.freepik.com/fotos-premium/porcion-judias-verdes-preservadas-enfoque-selectivo-disparo-primer-plano_846485-12728.jpg" },
-                { name: "Pasta", price: "2.99€", img: "https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&w=400" },
-                { name: "Salmorejo", price: "0.99€", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400" },
-                { name: "Sopa", price: "1.49€", img: "https://img.freepik.com/foto-gratis/vista-delantera-deliciosa-sopa-dentro-plato-blanco-superficie-oscura_179666-34445.jpg" }
+                { name: "Ensaladilla rusa", price: "4.99€", description: "La receta clásica de la casa", img: "https://img.freepik.com/fotos-premium/vista-frontal-sabrosa-ensalada-pollo-diferentes-verduras-hervidas-mayyonaise-placa-interior-sobre-superficie-oscura_461922-11175.jpg" },
+                { name: "Gazpacho", price: "1.49€", description: "Fresco y natural", img: "https://img.freepik.com/foto-gratis/sopa-tradicional-espanola-gazpacho-tazon-sobre-mesa-madera_123827-24846.jpg" },
+                { name: "Judías verdes", price: "2.49€", description: "Salteadas con jamón", img: "https://img.freepik.com/fotos-premium/porcion-judias-verdes-preservadas-enfoque-selectivo-disparo-primer-plano_846485-12728.jpg" },
+                { name: "Pasta", price: "2.99€", description: "Pasta al dente con salsa a elegir", img: "https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&w=400" },
+                { name: "Salmorejo", price: "0.99€", description: "Con virutas de jamón y huevo", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400" },
+                { name: "Sopa", price: "1.49€", description: "Sopa de cocido reconfortante", img: "https://img.freepik.com/foto-gratis/vista-delantera-deliciosa-sopa-dentro-plato-blanco-superficie-oscura_179666-34445.jpg" }
             ],
             segundos: [
-                { name: "Cinta de lomo", price: "7.99€", img: "https://img.freepik.com/foto-gratis/jugoso-filete-cerdo-parrilla-hueso_2829-11711.jpg" },
-                { name: "Croquetas", price: "7.99€", img: "https://img.freepik.com/foto-gratis/croquetas-bacalao-frito-aisladas-sobre-fondo-blanco_123827-35779.jpg" },
-                { name: "Empanadillas", price: "6.99€", img: "https://img.freepik.com/foto-gratis/empanadillas-calabaza-halloween-o-dia-accion-gracias-mesa-madera_123827-33909.jpg" },
-                { name: "Filete de ternera", price: "5.99€", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=400" },
-                { name: "Fundy O'Clock", price: "2.99€", img: "https://i.ytimg.com/vi/DhJuirvsqok/maxresdefault.jpg" },
-                { name: "Kebab", price: "11.00€", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400" },
-                { name: "Filetes de pollo", price: "2.25€", img: "https://img.freepik.com/foto-gratis/pechos-pollo-verduras-parrilla_2829-19909.jpg" },
-                { name: "Perrito caliente", price: "2.49€", img: "https://images.unsplash.com/photo-1541214113241-21578d2d9b62?auto=format&fit=crop&w=400" },
-                { name: "Tortilla francesa", price: "1.99€", img: "https://img.freepik.com/fotos-premium/directamente-encima-toma-comida-plato-mesa_1048944-4459496.jpg" },
-                { name: "Wrap de la casa", price: "2.99€", img: "https://img.freepik.com/fotos-premium/taco-que-tiene-tomates-el_697259-137.jpg" },
-                { name: "Wrap de pollo", price: "2.49€", img: "https://img.freepik.com/foto-gratis/burritos-envueltos-pollo-verduras-burrito-pollo-comida-mexicana_2829-6980.jpg" }
+                { name: "Cinta de lomo", price: "7.99€", description: "Lomo a la plancha muy tierno", img: "https://img.freepik.com/foto-gratis/jugoso-filete-cerdo-parrilla-hueso_2829-11711.jpg" },
+                { name: "Croquetas", price: "7.99€", description: "Caseras de carne de cocido", img: "https://img.freepik.com/foto-gratis/croquetas-bacalao-frito-aisladas-sobre-fondo-blanco_123827-35779.jpg" },
+                { name: "Empanadillas", price: "6.99€", description: "Rellenas de pisto y atún", img: "https://img.freepik.com/foto-gratis/empanadillas-calabaza-halloween-o-dia-accion-gracias-mesa-madera_123827-33909.jpg" },
+                { name: "Filete de ternera", price: "5.99€", description: "Ternera de primera calidad", img: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=400" },
+                { name: "Fundy O'Clock", price: "2.99€", description: "Nuestra especialidad fundida", img: "https://i.ytimg.com/vi/DhJuirvsqok/maxresdefault.jpg" },
+                { name: "Kebab", price: "11.00€", description: "Carne especiada con salsa", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400" },
+                { name: "Filetes de pollo", price: "2.25€", description: "Pechuga a la plancha", img: "https://img.freepik.com/foto-gratis/pechos-pollo-verduras-parrilla_2829-19909.jpg" },
+                { name: "Perrito caliente", price: "2.49€", description: "Con cebolla crujiente y salsas", img: "https://images.unsplash.com/photo-1541214113241-21578d2d9b62?auto=format&fit=crop&w=400" },
+                { name: "Tortilla francesa", price: "1.99€", description: "Hecha al momento", img: "https://img.freepik.com/fotos-premium/directamente-encima-toma-comida-plato-mesa_1048944-4459496.jpg" },
+                { name: "Wrap de la casa", price: "2.99€", description: "Combinación secreta de ingredientes", img: "https://img.freepik.com/fotos-premium/taco-que-tiene-tomates-el_697259-137.jpg" },
+                { name: "Wrap de pollo", price: "2.49€", description: "Pollo, lechuga y salsa césar", img: "https://img.freepik.com/foto-gratis/burritos-envueltos-pollo-verduras-burrito-pollo-comida-mexicana_2829-6980.jpg" }
             ],
             postres: [
-                { name: "Gelatina", price: "0.85€", img: "https://img.freepik.com/foto-gratis/gelatina-fresa-aislada-sobre-fondo-blanco_123827-36029.jpg" },
-                { name: "Yogur", price: "0.70€", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400" },
-                { name: "Yogur con limón", price: "0.99€", img: "https://img.freepik.com/foto-gratis/concepto-productos-limpieza-ecologicos_23-2148781879.jpg" }
+                { name: "Gelatina", price: "0.85€", description: "Postre ligero de frutas", img: "https://img.freepik.com/foto-gratis/gelatina-fresa-aislada-sobre-fondo-blanco_123827-36029.jpg" },
+                { name: "Yogur", price: "0.70€", description: "Yogur natural cremoso", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400" },
+                { name: "Yogur con limón", price: "0.99€", description: "Con un toque refrescante de cítrico", img: "https://img.freepik.com/foto-gratis/concepto-productos-limpieza-ecologicos_23-2148781879.jpg" }
             ],
             sobremesas: [
-                { name: "Coca", price: "1.49€", img: "https://cdn.tasteatlas.com/images/dishes/a677775227c94b1ab8d1ac8e73246608.jpg?w=600" },
-                { name: "Flor", price: "0.75€", img: "https://farm8.staticflickr.com/7193/6885338663_7cceca42b2_o.jpg" },
-                { name: "Helado", price: "1.25€", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400" },
-                { name: "Snack", price: "1.50€", img: "https://img.freepik.com/foto-gratis/disposicion-plana-pretzels-garabatos_23-2148582652.jpg" }
+                { name: "Coca", price: "1.49€", description: "Coca artesanal dulce", img: "https://cdn.tasteatlas.com/images/dishes/a677775227c94b1ab8d1ac8e73246608.jpg?w=600" },
+                { name: "Flor", price: "0.75€", description: "Dulce típico tradicional", img: "https://farm8.staticflickr.com/7193/6885338663_7cceca42b2_o.jpg" },
+                { name: "Helado", price: "1.25€", description: "Bola de helado artesano", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400" },
+                { name: "Snack", price: "1.50€", description: "Para picar después de comer", img: "https://img.freepik.com/foto-gratis/disposicion-plana-pretzels-garabatos_23-2148582652.jpg" }
             ],
             cafeteria: [
-                { name: "Café solo", price: "0.65€", img: "https://img.freepik.com/foto-gratis/fresco-frescura-taza-sabor-natural_1172-465.jpg" },
-                { name: "Café solo con hielo", price: "0.75€", img: "https://img.freepik.com/fotos-premium/cafe-moka-helado-chocolate-derretido_11787-3290.jpg" },
-                { name: "Café con leche", price: "0.80€", img: "https://img.freepik.com/foto-gratis/mocca-cafeteria_1339-4893.jpg" },
-                { name: "Infusión", price: "1.10€", img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=400" }
+                { name: "Café solo", price: "0.65€", description: "Café intenso de tueste natural", img: "https://img.freepik.com/foto-gratis/fresco-frescura-taza-sabor-natural_1172-465.jpg" },
+                { name: "Café solo con hielo", price: "0.75€", description: "Ideal para refrescarse", img: "https://img.freepik.com/fotos-premium/cafe-moka-helado-chocolate-derretido_11787-3290.jpg" },
+                { name: "Café con leche", price: "0.80€", description: "Con leche cremosa", img: "https://img.freepik.com/foto-gratis/mocca-cafeteria_1339-4893.jpg" },
+                { name: "Infusión", price: "1.10€", description: "Múltiples sabores reconfortantes", img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=400" }
             ]
         };
         const genericImg = "https://images.unsplash.com/photo-1495195129352-aec325a55b65?auto=format&fit=crop&w=400&q=80";
@@ -190,7 +183,7 @@
                                 <h3 class="font-bold text-lg text-stone-900">${item.name}</h3>
                                 <span class="text-amber-700 font-bold whitespace-nowrap ml-2">${item.price}</span>
                             </div>
-                            <p class="text-xs text-stone-400 italic">Edita la descripción</p>
+                            <p class="text-xs text-stone-400 italic">${item.description || "Sin descripción disponible"}</p>
                         </div>
                     </div>`;
                 container.innerHTML += card;
@@ -199,5 +192,7 @@
         // Inicializar menú
         window.onload = () => filterMenu('bebidas');
     </script>
+</body>
+</html>
 </body>
 </html>
